@@ -301,3 +301,26 @@ for i, (name, model) in enumerate(models.items(), 1):
 
 plt.tight_layout()
 plt.show()
+
+#hierachical
+import numpy as np
+import matplotlib.pyplot as plt
+from sklearn.datasets import make_blobs
+from scipy.cluster.hierarchy import linkage, dendrogram, fcluster
+
+X, _ = make_blobs(n_samples=8, centers=3, random_state=42, cluster_std=1.2)
+
+methods = ['single', 'complete', 'average']
+
+for method in methods:
+    Z = linkage(X, method=method)  
+
+    plt.figure(figsize=(6, 3))
+    dendrogram(Z, labels=np.arange(1, len(X) + 1))
+    plt.title(f"{method.capitalize()} Linkage Dendrogram")
+    plt.xlabel("Data Points")
+    plt.ylabel("Distance")
+    plt.show()
+
+    clusters = fcluster(Z, t=3, criterion='maxclust')
+    print(f"{method.capitalize()} linkage cluster labels:", clusters)
